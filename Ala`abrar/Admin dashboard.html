@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col p-4">
+
+    <header class="w-full max-w-6xl mx-auto flex items-center justify-between py-4 mb-8 bg-white p-6 rounded-xl shadow-lg">
+        <div class="flex items-center space-x-4">
+            <img src="Image1.JPG" alt="School Logo" class="h-16 w-16 rounded-full object-cover">
+            <h1 class="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-gray-600 font-semibold" id="welcome-message">Welcome, Admin!</span>
+            <button id="logout-btn" class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition-colors">Logout</button>
+        </div>
+    </header>
+
+    <main class="w-full max-w-6xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+        <div class="mb-6 border-b border-gray-200">
+            <nav class="-mb-px flex space-x-8" role="tablist" aria-label="Tabs">
+                <button id="students-tab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-indigo-500 text-indigo-600 focus:outline-none focus:text-indigo-800 focus:border-indigo-800" role="tab" aria-selected="true" aria-controls="students-panel">
+                    Manage Students
+                </button>
+                <button id="staff-tab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-indigo-800 focus:border-indigo-800" role="tab" aria-selected="false" aria-controls="staff-panel">
+                    Manage Staff
+                </button>
+                <button id="announcements-tab" class="whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 focus:outline-none focus:text-indigo-800 focus:border-indigo-800" role="tab" aria-selected="false" aria-controls="announcements-panel">
+                    Manage Announcements
+                </button>
+            </nav>
+        </div>
+
+        <div id="students-panel" class="tab-content active" role="tabpanel">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Student Management</h2>
+
+            <div class="bg-gray-50 p-6 rounded-lg shadow-inner mb-8">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4" id="student-form-title">Add New Student</h3>
+                <form id="add-student-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="student-name" class="block text-sm font-medium text-gray-700">Student Name</label>
+                            <input type="text" id="student-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                        </div>
+                        <div>
+                            <label for="student-reg-num" class="block text-sm font-medium text-gray-700">Reg. Number</label>
+                            <input type="text" id="student-reg-num" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                        </div>
+                        <div>
+                            <label for="student-email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="student-email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                        </div>
+                        <div>
+                            <label for="student-class" class="block text-sm font-medium text-gray-700">Class</label>
+                            <select id="student-class" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                                <option value="">Select Class</option>
+                                <option value="Nursery 1">Nursery 1</option>
+                                <option value="Nursery 2">Nursery 2</option>
+                                <option value="Nursery 3">Nursery 3</option>
+                                <option value="Primary 1">Primary 1</option>
+                                <option value="Primary 2">Primary 2</option>
+                                <option value="Primary 3">Primary 3</option>
+                                <option value="Primary 4">Primary 4</option>
+                                <option value="Primary 5">Primary 5</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" id="student-submit-btn" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">Add Student</button>
+                </form>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-700 mb-4">All Students</h3>
+            <div id="student-list" class="space-y-4">
+                <p id="no-students" class="text-gray-500">No students added yet.</p>
+            </div>
+        </div>
+
+        <div id="staff-panel" class="tab-content" role="tabpanel">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Staff Management</h2>
+
+            <div class="bg-gray-50 p-6 rounded-lg shadow-inner mb-8">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4" id="staff-form-title">Add New Staff Member</h3>
+                <form id="add-staff-form" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="staff-name" class="block text-sm font-medium text-gray-700">Staff Name</label>
+                            <input type="text" id="staff-name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                        </div>
+                        <div>
+                            <label for="staff-number" class="block text-sm font-medium text-gray-700">Staff Number</label>
+                            <input type="text" id="staff-number" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                        </div>
+                        <div>
+                            <label for="staff-email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="staff-email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="staff-submit-btn" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors">Add Staff</button>
+                </form>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-700 mb-4">All Staff Members</h3>
+            <div id="staff-list" class="space-y-4">
+                <p id="no-staff" class="text-gray-500">No staff members added yet.</p>
+            </div>
+        </div>
+
+        <div id="announcements-panel" class="tab-content" role="tabpanel">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Manage Announcements</h2>
+
+            <div class="bg-gray-50 p-6 rounded-lg shadow-inner mb-8">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4" id="announcement-form-title">Add New Announcement</h3>
+                <form id="manage-announcement-form" class="space-y-4">
+                    <div>
+                        <label for="announcement-message" class="block text-sm font-medium text-gray-700">Announcement Message</label>
+                        <textarea id="announcement-message" rows="5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2" required></textarea>
+                    </div>
+                    <fieldset>
+                        <legend class="text-sm font-medium text-gray-700">Send to:</legend>
+                        <div class="mt-2 space-y-2">
+                            <div class="flex items-center">
+                                <input id="target-students" name="target-students" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                                <label for="target-students" class="ml-2 block text-sm text-gray-700">Students</label>
+                            </div>
+                            <div class="flex items-center">
+                                <input id="target-staff" name="target-staff" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                                <label for="target-staff" class="ml-2 block text-sm text-gray-700">Staff</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <input type="hidden" id="announcement-id">
+                    <button type="submit" id="announcement-submit-btn" class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">Submit Announcement</button>
+                </form>
+            </div>
+            
+            <h3 class="text-xl font-semibold text-gray-700 mb-4">All Announcements</h3>
+            <div id="announcement-list" class="space-y-4">
+                <p id="no-announcements" class="text-gray-500">No announcements added yet.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInAdmin = JSON.parse(localStorage.getItem('loggedInAdmin'));
+            if (!loggedInAdmin) {
+                window.location.href = 'Admin Login.html';
+                return;
+            }
+            document.getElementById('welcome-message').textContent = `Welcome, ${loggedInAdmin.name}!`;
+
+            const studentsTab = document.getElementById('students-tab');
+            const staffTab = document.getElementById('staff-tab');
+            const announcementsTab = document.getElementById('announcements-tab');
+
+            const studentsPanel = document.getElementById('students-panel');
+            const staffPanel = document.getElementById('staff-panel');
+            const announcementsPanel = document.getElementById('announcements-panel');
+            
+            const logoutButton = document.getElementById('logout-btn');
+
+            function switchTab(activeTab, activePanel) {
+                const tabs = [studentsTab, staffTab, announcementsTab];
+                const panels = [studentsPanel, staffPanel, announcementsPanel];
+
+                tabs.forEach(tab => {
+                    tab.classList.remove('border-indigo-500', 'text-indigo-600');
+                    tab.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                    tab.setAttribute('aria-selected', 'false');
+                });
+
+                panels.forEach(panel => {
+                    panel.classList.remove('active');
+                });
+
+                activeTab.classList.add('border-indigo-500', 'text-indigo-600');
+                activeTab.classList.remove('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                activeTab.setAttribute('aria-selected', 'true');
+                activePanel.classList.add('active');
+            }
+
+            studentsTab.addEventListener('click', () => switchTab(studentsTab, studentsPanel));
+            staffTab.addEventListener('click', () => switchTab(staffTab, staffPanel));
+            announcementsTab.addEventListener('click', () => switchTab(announcementsTab, announcementsPanel));
+
+            const addStudentForm = document.getElementById('add-student-form');
+            const studentList = document.getElementById('student-list');
+            const noStudentsMessage = document.getElementById('no-students');
+            const studentFormTitle = document.getElementById('student-form-title');
+            const studentSubmitBtn = document.getElementById('student-submit-btn');
+
+            const addStaffForm = document.getElementById('add-staff-form');
+            const staffList = document.getElementById('staff-list');
+            const noStaffMessage = document.getElementById('no-staff');
+            const staffFormTitle = document.getElementById('staff-form-title');
+            const staffSubmitBtn = document.getElementById('staff-submit-btn');
+            
+            const manageAnnouncementForm = document.getElementById('manage-announcement-form');
+            const announcementList = document.getElementById('announcement-list');
+            const noAnnouncementsMessage = document.getElementById('no-announcements');
+            const announcementFormTitle = document.getElementById('announcement-form-title');
+            const announcementSubmitBtn = document.getElementById('announcement-submit-btn');
+
+            let isEditingStudent = null;
+            let isEditingStaff = null;
+            let isEditingAnnouncement = null;
+
+            function getStudents() { return JSON.parse(localStorage.getItem('students')) || []; }
+            function saveStudents(students) { localStorage.setItem('students', JSON.stringify(students)); }
+            
+            function getStaff() { return JSON.parse(localStorage.getItem('staff')) || []; }
+            function saveStaff(staff) { localStorage.setItem('staff', JSON.stringify(staff)); }
+
+            function getAnnouncements() { return JSON.parse(localStorage.getItem('announcements')) || []; }
+            function saveAnnouncements(announcements) { localStorage.setItem('announcements', JSON.stringify(announcements)); }
+
+            function renderStudents() {
+                const students = getStudents();
+                studentList.innerHTML = '';
+                if (students.length === 0) {
+                    noStudentsMessage.style.display = 'block';
+                } else {
+                    noStudentsMessage.style.display = 'none';
+                    students.forEach(student => {
+                        const studentCard = document.createElement('div');
+                        studentCard.className = 'bg-white p-4 rounded-lg shadow-sm flex justify-between items-center';
+                        studentCard.innerHTML = `
+                            <div>
+                                <h4 class="font-bold">${student.name}</h4>
+                                <p class="text-sm text-gray-600">Reg No: ${student.regNumber} | Class: ${student.class}</p>
+                            </div>
+                            <div>
+                                <button onclick="editStudent('${student.regNumber}')" class="text-indigo-600 hover:text-indigo-900 font-medium text-sm mr-2">Edit</button>
+                                <button onclick="deleteStudent('${student.regNumber}')" class="text-red-500 hover:text-red-700 font-medium text-sm">Delete</button>
+                            </div>
+                        `;
+                        studentList.appendChild(studentCard);
+                    });
+                }
+            }
+
+            function renderStaff() {
+                const staff = getStaff();
+                staffList.innerHTML = '';
+                if (staff.length === 0) {
+                    noStaffMessage.style.display = 'block';
+                } else {
+                    noStaffMessage.style.display = 'none';
+                    staff.forEach(member => {
+                        const staffCard = document.createElement('div');
+                        staffCard.className = 'bg-white p-4 rounded-lg shadow-sm flex justify-between items-center';
+                        staffCard.innerHTML = `
+                            <div>
+                                <h4 class="font-bold">${member.name}</h4>
+                                <p class="text-sm text-gray-600">Staff No: ${member.staffNumber} | Email: ${member.email}</p>
+                            </div>
+                            <div>
+                                <button onclick="editStaff('${member.staffNumber}')" class="text-indigo-600 hover:text-indigo-900 font-medium text-sm mr-2">Edit</button>
+                                <button onclick="deleteStaff('${member.staffNumber}')" class="text-red-500 hover:text-red-700 font-medium text-sm">Delete</button>
+                            </div>
+                        `;
+                        staffList.appendChild(staffCard);
+                    });
+                }
+            }
+
+            function renderAnnouncements() {
+                const announcements = getAnnouncements();
+                announcementList.innerHTML = '';
+                if (announcements.length === 0) {
+                    noAnnouncementsMessage.style.display = 'block';
+                } else {
+                    noAnnouncementsMessage.style.display = 'none';
+                    announcements.forEach((announcement) => {
+                        const announcementCard = document.createElement('div');
+                        announcementCard.className = 'bg-white p-4 rounded-lg shadow-sm flex justify-between items-center';
+                        announcementCard.innerHTML = `
+                            <div>
+                                <p class="text-gray-600 text-sm">To: ${announcement.target.join(' and ')}</p>
+                                <p class="text-gray-800">${announcement.message}</p>
+                                <p class="text-gray-500 text-xs mt-1">Date: ${new Date(announcement.date).toLocaleDateString()}</p>
+                            </div>
+                            <div>
+                                <button onclick="editAnnouncement('${announcement.id}')" class="text-indigo-600 hover:text-indigo-900 font-medium text-sm mr-2">Edit</button>
+                                <button onclick="deleteAnnouncement('${announcement.id}')" class="text-red-500 hover:text-red-700 font-medium text-sm">Delete</button>
+                            </div>
+                        `;
+                        announcementList.appendChild(announcementCard);
+                    });
+                }
+            }
+
+            window.editStudent = (regNumber) => {
+                const students = getStudents();
+                const studentToEdit = students.find(s => s.regNumber === regNumber);
+                if (studentToEdit) {
+                    document.getElementById('student-name').value = studentToEdit.name;
+                    document.getElementById('student-reg-num').value = studentToEdit.regNumber;
+                    document.getElementById('student-reg-num').disabled = true;
+                    document.getElementById('student-email').value = studentToEdit.email;
+                    document.getElementById('student-class').value = studentToEdit.class;
+                    isEditingStudent = regNumber;
+                    studentFormTitle.textContent = 'Edit Student Details';
+                    studentSubmitBtn.textContent = 'Update Student';
+                    studentsTab.click(); 
+                    document.getElementById('add-student-form').scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+            window.deleteStudent = (regNumber) => {
+                let students = getStudents();
+                students = students.filter(student => student.regNumber !== regNumber);
+                saveStudents(students);
+                renderStudents();
+            };
+
+            window.editStaff = (staffNumber) => {
+                const staff = getStaff();
+                const staffToEdit = staff.find(s => s.staffNumber === staffNumber);
+                if (staffToEdit) {
+                    document.getElementById('staff-name').value = staffToEdit.name;
+                    document.getElementById('staff-number').value = staffToEdit.staffNumber;
+                    document.getElementById('staff-number').disabled = true;
+                    document.getElementById('staff-email').value = staffToEdit.email;
+                    isEditingStaff = staffNumber;
+                    staffFormTitle.textContent = 'Edit Staff Details';
+                    staffSubmitBtn.textContent = 'Update Staff';
+                    staffTab.click();
+                    document.getElementById('add-staff-form').scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+            window.deleteStaff = (staffNumber) => {
+                let staff = getStaff();
+                staff = staff.filter(member => member.staffNumber !== staffNumber);
+                saveStaff(staff);
+                renderStaff();
+            };
+
+            window.editAnnouncement = (id) => {
+                const announcements = getAnnouncements();
+                const announcementToEdit = announcements.find(a => a.id === id);
+                if (announcementToEdit) {
+                    document.getElementById('announcement-message').value = announcementToEdit.message;
+                    document.getElementById('target-students').checked = announcementToEdit.target.includes('Students');
+                    document.getElementById('target-staff').checked = announcementToEdit.target.includes('Staff');
+                    isEditingAnnouncement = id;
+                    announcementFormTitle.textContent = 'Edit Announcement';
+                    announcementSubmitBtn.textContent = 'Update Announcement';
+                    announcementsTab.click();
+                    document.getElementById('manage-announcement-form').scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            window.deleteAnnouncement = (id) => {
+                let announcements = getAnnouncements();
+                announcements = announcements.filter(a => a.id !== id);
+                saveAnnouncements(announcements);
+                renderAnnouncements();
+            };
+
+            addStudentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('student-name').value;
+                const regNumber = document.getElementById('student-reg-num').value;
+                const email = document.getElementById('student-email').value;
+                const studentClass = document.getElementById('student-class').value;
+
+                let students = getStudents();
+
+                if (isEditingStudent) {
+                    students = students.map(s => s.regNumber === isEditingStudent ? { ...s, name, email, class: studentClass } : s);
+                    isEditingStudent = null;
+                    document.getElementById('student-reg-num').disabled = false;
+                    studentFormTitle.textContent = 'Add New Student';
+                    studentSubmitBtn.textContent = 'Add Student';
+                } else {
+                    if (students.find(s => s.regNumber === regNumber)) {
+                        alert('Student with this registration number already exists.');
+                        return;
+                    }
+                    students.push({ name, regNumber, email, class: studentClass });
+                }
+                
+                saveStudents(students);
+                addStudentForm.reset();
+                renderStudents();
+            });
+
+            addStaffForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('staff-name').value;
+                const staffNumber = document.getElementById('staff-number').value;
+                const email = document.getElementById('staff-email').value;
+
+                let staff = getStaff();
+
+                if (isEditingStaff) {
+                    staff = staff.map(s => s.staffNumber === isEditingStaff ? { ...s, name, email } : s);
+                    isEditingStaff = null;
+                    document.getElementById('staff-number').disabled = false;
+                    staffFormTitle.textContent = 'Add New Staff Member';
+                    staffSubmitBtn.textContent = 'Add Staff';
+                } else {
+                    if (staff.find(s => s.staffNumber === staffNumber)) {
+                        alert('Staff member with this number already exists.');
+                        return;
+                    }
+                    staff.push({ name, staffNumber, email });
+                }
+                
+                saveStaff(staff);
+                addStaffForm.reset();
+                renderStaff();
+            });
+            
+            manageAnnouncementForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const message = document.getElementById('announcement-message').value;
+                const targetStudents = document.getElementById('target-students').checked;
+                const targetStaff = document.getElementById('target-staff').checked;
+
+                if (!message) {
+                    alert('Please enter a message for the announcement.');
+                    return;
+                }
+                if (!targetStudents && !targetStaff) {
+                    alert('Please select at least one target audience (Students or Staff).');
+                    return;
+                }
+
+                let announcements = getAnnouncements();
+                const target = [];
+                if (targetStudents) target.push('Students');
+                if (targetStaff) target.push('Staff');
+
+                if (isEditingAnnouncement) {
+                    announcements = announcements.map(a => a.id === isEditingAnnouncement ? { ...a, message, target } : a);
+                    isEditingAnnouncement = null;
+                    announcementFormTitle.textContent = 'Add New Announcement';
+                    announcementSubmitBtn.textContent = 'Submit Announcement';
+                } else {
+                    const newId = Date.now().toString(); // Simple unique ID
+                    announcements.unshift({ id: newId, message, target, date: new Date().toISOString() });
+                }
+                
+                saveAnnouncements(announcements);
+                manageAnnouncementForm.reset();
+                renderAnnouncements();
+            });
+
+            logoutButton.addEventListener('click', () => {
+                localStorage.removeItem('loggedInAdmin');
+                window.location.href = 'Admin Login.html';
+            });
+            
+            renderStudents();
+            renderStaff();
+            renderAnnouncements();
+        });
+    </script>
+</body>
+</html>
